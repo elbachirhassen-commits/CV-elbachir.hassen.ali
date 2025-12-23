@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV - Elbachir Hassen Ali</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .cv-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #4a6491 100%);
+            color: white;
+            padding: 40px 50px;
+            position: relative;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #3498db 0%, #2ecc71 100%);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+
+        .profile-photo img {
+            object-fit: cover;
+        }
+        
+        .name-title {
+            flex: 1;
+        }
+        
+        .contact-info {
+            flex: 0 0 300px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+        }
+        
+        .name {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            letter-spacing: 0.5px;
+        }
+        
+        .title {
+            font-size: 1.4rem;
+            font-weight: 400;
+            color: #2ecc71;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+        
+        .status {
+            font-size: 1.1rem;
+            color: #ecf0f1;
+            background: rgba(52, 152, 219, 0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+        
+        /* Contact Info Styles */
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            color: #ecf0f1;
+        }
+        
+        .contact-item i {
+            width: 25px;
+            color: #2ecc71;
+            margin-right: 12px;
+            font-size: 1.1rem;
+        }
+        
+        /* Content Layout */
+        .content {
+            display: flex;
+            min-height: 600px;
+        }
+        
+        /* Main Content Styles */
+        .main-content {
+            flex: 0 0 65%;
+            padding: 40px 50px;
+        }
+        
+        /* Sidebar Styles */
+        .sidebar {
+            flex: 0 0 35%;
+            background: #f8f9fa;
+            padding: 40px 30px;
+            border-left: 1px solid #eaeaea;
+        }
+        
+        /* Section Styles */
+        .section {
+            margin-bottom: 35px;
+        }
+        
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title i {
+            margin-right: 12px;
+            color: #3498db;
+            background: #e8f4fc;
+            padding: 10px;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Summary Section */
+        .summary-text {
+            text-align: justify;
+            color: #555;
+            line-height: 1.8;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #2ecc71;
+        }
+        
+        /* Skills Section */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        
+        .skill {
+            background: white;
+            border: 1px solid #e0e0e0;
+            padding: 10px 18px;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            color: #2c3e50;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+        }
+        
+        .skill:hover {
+            background: #3498db;
+            color: white;
+            border-color: #3498db;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.2);
+        }
+        
+        .skill i {
+            margin-right: 8px;
+            font-size: 0.9rem;
+        }
+        
+        /* Technical Skills */
+        .tech-skill {
+            background: #e8f4fc;
+            border-color: #3498db;
+        }
+        
+        /* Personal Skills */
+        .personal-skill {
+            background: #f0f9f0;
+            border-color: #2ecc71;
+        }
+        
+        /* Education Section */
+        .education-item {
+            margin-bottom: 25px;
+            padding-left: 25px;
+            border-left: 3px solid #3498db;
+            position: relative;
+        }
+        
+        .education-item::before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 5px;
+            width: 14px;
+            height: 14px;
+            background: #3498db;
+            border-radius: 50%;
+        }
+        
+        .degree {
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .university {
+            color: #3498db;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+        
+        .education-date {
+            color: #7f8c8d;
+            font-size: 0.95rem;
+            background: #f8f9fa;
+            padding: 3px 10px;
+            border-radius: 15px;
+            display: inline-block;
+        }
+        
+        /* Languages Section */
+        .language-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eaeaea;
+        }
+        
+        .language-name {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .language-level {
+            color: #3498db;
+            font-weight: 500;
+            background: #e8f4fc;
+            padding: 3px 12px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+        }
+        
+        /* Profession Section */
+        .profession-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid #2ecc71;
+        }
+        
+        .profession-title {
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .profession-title i {
+            margin-right: 10px;
+            color: #2ecc71;
+        }
+        
+        /* Footer */
+        .footer {
+            background: #2c3e50;
+            color: #bdc3c7;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .header-content {
+                flex-direction: column;
+            }
+            
+            .contact-info {
+                flex: 0 0 100%;
+                margin-top: 25px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                flex-direction: column;
+            }
+            
+            .sidebar, .main-content {
+                flex: 0 0 100%;
+            }
+            
+            .header, .main-content, .sidebar {
+                padding: 30px 25px;
+            }
+            
+            .name {
+                font-size: 2.2rem;
+            }
+            
+            .title {
+                font-size: 1.2rem;
+            }
+        }
+        
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section {
+            animation: fadeIn 0.6s ease forwards;
+        }
+        
+        .section:nth-child(1) { animation-delay: 0.1s; }
+        .section:nth-child(2) { animation-delay: 0.2s; }
+        .section:nth-child(3) { animation-delay: 0.3s; }
+        .section:nth-child(4) { animation-delay: 0.4s; }
+    </style>
+</head>
+<body>
+    <div class="cv-container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="header-content">
+                <!-- صورة الملف الشخصي -->
+                <div class="profile-photo" style="margin-right: 20px; flex-shrink: 0;">
+                    <!-- التعديل هنا: تم تغيير photo.jpg إلى img.jpg -->
+                    <img src="img.jpg" alt="Photo de Elbachir Hassen Ali" style="width:120px; height:120px; border-radius:50%; border:3px solid #2ecc71; object-fit: cover;">
+                </div>
+
+                <div class="name-title">
+                    <h1 class="name">ELBACHIR HASSEN ALI</h1>
+                    <p class="title">MARKETEUR & COMMERÇANT EN LIGNE ET PROGRAMMEUR</p>
+                    <span class="status"><i class="fas fa-user-graduate"></i> Étudiant universitaire</span>
+                </div>
+
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>elbachirhassen@gmail.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>0668042600</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-birthday-cake"></i>
+                        <span>22 ans</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Université Djilali Liabes, Sidi Bel Abbès</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Main Content -->
+        <div class="content">
+            <!-- Main Content Area -->
+            <main class="main-content">
+                <!-- Summary Section -->
+                <section class="section">
+                    <h3 class="section-title"><i class="fas fa-user-circle"></i> PROFIL PROFESSIONNEL</h3>
+                    <div class="summary-text">
+                        <p>Étudiant universitaire de 22 ans passionné par le E-commerce et le marketing numérique, avec une expérience technique dans les systèmes de paiement électronique. J'ai travaillé dans une entreprise en ligne spécialisée dans le soutien aux créateurs de contenu et j'ai démontré ma capacité à créer et gérer des boutiques en ligne en utilisant des outils modernes.</p>
+                    </div>
+                </section>
+                
+                <!-- Profession/Experience Section -->
+                <section class="section">
+                    <h3 class="section-title"><i class="fas fa-briefcase"></i> PROFESSION & EXPÉRIENCE</h3>
+                    
+                    <div class="profession-item">
+                        <p class="profession-title"><i class="fas fa-shopping-cart"></i> Commerçant en ligne & Marketeur</p>
+                        <p>Création et gestion de boutiques en ligne, développement de stratégies marketing digital, analyse de marché et gestion de campagnes publicitaires.</p>
+                    </div>
+                    
+                    <div class="profession-item">
+                        <p class="profession-title"><i class="fas fa-code"></i> Programmeur & Développeur Web</p>
+                        <p>Développement de sites web avec VS Code, création d'interfaces utilisateur et expériences interactives, intégration de systèmes de paiement électronique.</p>
+                    </div>
+                    
+                    <div class="profession-item">
+                        <p class="profession-title"><i class="fas fa-store"></i> Spécialiste E-commerce</p>
+                        <p>Expertise dans la création et gestion de boutiques via WordPress et Shopify, optimisation pour les conversions et expérience utilisateur.</p>
+                    </div>
+                </section>
+                
+                <!-- Technical Skills Section -->
+                <section class="section">
+                    <h3 class="section-title"><i class="fas fa-laptop-code"></i> COMPÉTENCES TECHNIQUES</h3>
+                    <div class="skills-container">
+                        <span class="skill tech-skill"><i class="fas fa-chart-line"></i> Marketing numérique</span>
+                        <span class="skill tech-skill"><i class="fas fa-shopping-cart"></i> Commerce électronique</span>
+                        <span class="skill tech-skill"><i class="fas fa-server"></i> Technologies de l'information</span>
+                        <span class="skill tech-skill"><i class="fas fa-desktop"></i> Utilisation avancée de l'ordinateur</span>
+                        <span class="skill tech-skill"><i class="fas fa-code"></i> Programmation web (VS Code)</span>
+                        <span class="skill tech-skill"><i class="fab fa-wordpress"></i> WordPress</span>
+                        <span class="skill tech-skill"><i class="fab fa-shopify"></i> Shopify</span>
+                        <span class="skill tech-skill"><i class="fab fa-canva"></i> Canva Professionnel</span>
+                        <span class="skill tech-skill"><i class="fas fa-credit-card"></i> Systèmes de paiement électronique</span>
+                    </div>
+                </section>
+            </main>
+            
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <!-- Education Section -->
+                <section class="section">
+                    <h3 class="section-title"><i class="fas fa-graduation-cap"></i> FORMATION</h3>
+                    <div class="education-item">
+                        <p class="degree">Licence Professionnelle en E-commerce et Marketing Numérique</p>
+                        <p class="university">Université Djilali Liabes, Sidi Bel Abbès</p>
+                        <span class="education-date">3ème année en cours</span>
+                    </div>
+                </section>
+                
+                <!-- Personal Skills Section -->
+                <section class="section">
+                    <h3 class="section-title"><i class="fas fa-brain"></i> COMPÉTENCES PERSONNELLES</h3>
+                    <div class="skills-container">
+                        <span class="skill personal-skill"><i class="fas fa-clock"></i> Gestion du temps</span>
+                        <span class="skill personal-skill"><i class="fas fa-tasks"></i> Organisation des tâches</span>
+                        <span class="skill personal-skill"><i class="fas fa-comments"></i> Communication client</span>
+                        <span class="skill personal-skill"><i class="fas fa-headset"></i> Service client excellent</span>
+                        <span class="skill personal-skill"><i class="fas fa-fire"></i> Travail sous pression</span>
+                        <span class="skill personal-skill"><i class="fas fa-users"></i> Travail d'équipe</span>
+                    </div>
+                </section>
+                
+                <!-- Languages Section -->
+                <section class="section">
+                    <h3 class="section-title"><i class="fas fa-language"></i> LANGUES</h3>
+                    <div class="language-item">
+                        <span class="language-name">Arabe</span>
+                        <span class="language-level">Langue maternelle</span>
+                    </div>
+                    <div class="language-item">
+                        <span class="language-name">Français</span>
+                        <span class="language-level">Bon niveau</span>
+                    </div>
+                    <div class="language-item">
+                        <span class="language-name">Anglais</span>
+                        <span class="language-level">Intermédiaire</span>
+                    </div>
+                </section>
+                
+                <!-- Additional Info -->
+                <section class="section">
+                    <h3 class="section-title"><i class="fas fa-rocket"></i> OBJECTIFS</h3>
+                    <div class="summary-text" style="padding: 15px; font-size: 0.95rem;">
+                        <p>Développer une carrière dans le E-commerce et le marketing digital, en combinant mes compétences techniques et commerciales pour créer des expériences en ligne innovantes et performantes.</p>
+                    </div>
+                </section>
+            </aside>
+        </div>
+        
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Disponible pour des opportunités de stage et projets freelance • Portfolio et références sur demande</p>
+            <p style="margin-top: 10px;">© <span id="year">2023</span> Elbachir Hassen Ali • <i class="fas fa-globe"></i> Spécialiste en E-commerce & Marketing Digital</p>
+        </footer>
+    </div>
+    
+    <script>
+        // Animation on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add hover effect to skills
+            const skills = document.querySelectorAll('.skill');
+            skills.forEach(skill => {
+                skill.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                });
+                
+                skill.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+            
+            // Add current year to footer
+            const currentYear = new Date().getFullYear();
+            const yearSpan = document.getElementById('year');
+            if (yearSpan) {
+                yearSpan.textContent = currentYear;
+            }
+            
+            // Add print functionality (optional)
+            const cvContainer = document.querySelector('.cv-container');
+            cvContainer.style.pageBreakInside = 'avoid';
+        });
+        
+        // Simple animation on load
+        window.addEventListener('load', function() {
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 0.5s ease';
+            
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
